@@ -6,7 +6,10 @@ import type { AskAiClickEvent, AskAiProvider, SeedData } from "@/data/types";
 
 export const PROVIDER_IDS: AskAiProvider[] = ["chatgpt", "claude", "gemini", "grok", "perplexity"];
 
-const clicks: AskAiClickEvent[] = [...((seed as unknown as SeedData).askAiClicks ?? [])];
+// Kept on globalThis so the /api/track route and the dashboard page share one list
+// (they can load this module separately) and it survives hot reloads in dev.
+const g = globalThis as unknown as { __svaraaAskAiClicks?: AskAiClickEvent[] };
+const clicks: AskAiClickEvent[] = (g.__svaraaAskAiClicks ??= [...((seed as unknown as SeedData).askAiClicks ?? [])]);
 
 export function addClick(event: AskAiClickEvent) {
   clicks.push(event);
