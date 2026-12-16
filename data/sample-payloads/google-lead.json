@@ -1,0 +1,17 @@
+{
+  "lead_id": "TeSter-123-ABCDEFGHIJKLMNOPQRSTUVWXYZ-abcdefghijklmnopqrstuvwxyz",
+  "api_version": "1.0",
+  "form_id": 40000000000,
+  "campaign_id": 20000000000,
+  "google_key": "svaraa-mock-key",
+  "is_test": true,
+  "gcl_id": "EAIaIQobChMI-test",
+  "adgroup_id": 30000000000,
+  "creative_id": 50000000000,
+  "user_column_data": [
+    { "column_id": "FULL_NAME", "column_name": "Full Name", "string_value": "Arun Prasad" },
+    { "column_id": "PHONE_NUMBER", "column_name": "User Phone", "string_value": "+919845566778" },
+    { "column_id": "EMAIL", "column_name": "User Email", "string_value": "arun.prasad@example.com" },
+    { "column_id": "CITY", "column_name": "City", "string_value": "Hyderabad" }
+  ]
+}
