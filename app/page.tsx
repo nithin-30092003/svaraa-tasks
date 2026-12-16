@@ -1,5 +1,5 @@
-// Task 1 host page. #2 (T1-A) builds the footer, #5 (T1-B) fills the Ask AI slot:
-// pass the icon row as <SiteFooter askAi={<AskAiLinks />} />.
+// Task 1 host page: the site footer (#2) with the "Ask AI about Svaraa" icon row (#5).
+import AskAiLinks from "@/components/AskAiLinks";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
           An AI-powered, voice-first wearable for older adults and their families.
         </h1>
       </main>
-      <SiteFooter />
+      <SiteFooter askAi={<AskAiLinks size={24} className="text-svaraa-ink" />} />
     </div>
   );
 }
