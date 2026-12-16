@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Add Dashboard (#10) and Data sources (#14) here as they land.
-const LINKS = [{ href: "/crm", label: "Leads", match: (p: string) => p === "/crm" || p.startsWith("/crm/leads") }];
+// Add Data sources (#14) here when it lands.
+const LINKS = [
+  { href: "/crm", label: "Leads", match: (p: string) => p === "/crm" || p.startsWith("/crm/leads") },
+  { href: "/crm/dashboard", label: "Dashboard", match: (p: string) => p.startsWith("/crm/dashboard") },
+];
 
 export default function CrmNav() {
   const pathname = usePathname();
