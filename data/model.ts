@@ -1,8 +1,8 @@
 /**
  * Display labels and pipeline stage definitions for the CRM (#11).
- * The UI should use these instead of hardcoding strings.
+ * Source and buyer-type labels and badge colours live in lib/crm.ts (#8).
  */
-import type { ActivityType, AskAiProvider, BuyerType, LeadSource, Stage } from "./types";
+import type { ActivityType, AskAiProvider, Stage } from "./types";
 
 export const STAGE_DEFINITIONS: Record<Stage, { label: string; entry: string }> = {
   new: {
@@ -33,26 +33,6 @@ export const STAGE_DEFINITIONS: Record<Stage, { label: string; entry: string }> 
     label: "Lost",
     entry: "Said no or went silent after 3 follow-ups. lostReason is required.",
   },
-};
-
-export const SOURCE_LABELS: Record<LeadSource, string> = {
-  website_form: "Website form",
-  early_access: "Early access",
-  ask_ai: "Ask AI",
-  app_signup: "App signup",
-  whatsapp: "WhatsApp",
-  call: "Call",
-  meta_ads: "Meta Ads",
-  google_ads: "Google Ads",
-  email: "Email",
-  referral: "Referral",
-  event: "Event / Offline",
-};
-
-export const BUYER_TYPE_LABELS: Record<BuyerType, string> = {
-  family_member: "Family member",
-  older_adult: "Older adult",
-  care_partner: "Care partner",
 };
 
 export const ACTIVITY_LABELS: Record<ActivityType, string> = {
