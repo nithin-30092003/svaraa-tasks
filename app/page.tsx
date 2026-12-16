@@ -1,5 +1,7 @@
-// Task 1 host page: the site footer (#2) with the "Ask AI about Svaraa" icon row (#5).
+// Task 1 host page: the site footer (#2) with the "Ask AI about Svaraa" icon row (#5)
+// and the "Ask Svaraa" chatbot that answers from the content of svaraa.ai.
 import AskAiLinks from "@/components/AskAiLinks";
+import AskSvaraaChat, { AskSvaraaLink } from "@/components/AskSvaraaChat";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 export default function Home() {
@@ -11,7 +13,15 @@ export default function Home() {
           An AI-powered, voice-first wearable for older adults and their families.
         </h1>
       </main>
-      <SiteFooter askAi={<AskAiLinks size={24} className="text-svaraa-ink" />} />
+      <SiteFooter
+        askAi={
+          <>
+            <AskAiLinks size={24} className="text-svaraa-ink" />
+            <AskSvaraaLink />
+          </>
+        }
+      />
+      <AskSvaraaChat />
     </div>
   );
 }
