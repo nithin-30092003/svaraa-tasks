@@ -1,0 +1,19 @@
+{
+  "callId": "CA7f3e2b1c9d",
+  "direction": "inbound",
+  "from": "+91 90080 11223",
+  "to": "+91 80450 01234",
+  "status": "completed",
+  "durationSec": 164,
+  "handledBy": "bot",
+  "callerName": "Lalitha Subramanian",
+  "outcome": "callback booked",
+  "summary": "IVR bot captured details: buying for her mother (82) in Chennai, wants a Tamil demo",
+  "transcript": [
+    { "from": "bot", "text": "Welcome to Svaraa. Who are you calling about?" },
+    { "from": "lead", "text": "My mother, she is 82 and lives alone in Chennai" },
+    { "from": "bot", "text": "Thank you. Would you like a demo in Tamil? Our team will call you back today." },
+    { "from": "lead", "text": "Yes, Tamil please" }
+  ],
+  "recordingUrl": "https://recordings.example.com/CA7f3e2b1c9d.mp3"
+}

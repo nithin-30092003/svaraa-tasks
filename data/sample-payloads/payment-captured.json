@@ -1,0 +1,18 @@
+{
+  "entity": "event",
+  "event": "payment.captured",
+  "payload": {
+    "payment": {
+      "entity": {
+        "id": "pay_PbQ8yR2kX9aB1c",
+        "amount": 1499900,
+        "currency": "INR",
+        "status": "captured",
+        "email": "rahul.verma@example.com",
+        "contact": "+917346324854",
+        "notes": { "name": "Rahul Verma", "plan": "Family plan", "product": "Svaraa Fold" }
+      }
+    }
+  },
+  "created_at": 1797400800
+}

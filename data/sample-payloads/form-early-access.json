@@ -1,0 +1,19 @@
+{
+  "formId": "early_access",
+  "fields": {
+    "name": "Kiran Mehta",
+    "phone": "99887 76655",
+    "email": "kiran.mehta@example.com",
+    "city": "Bengaluru",
+    "preferredLanguage": "Hindi",
+    "buyerType": "family_member",
+    "relationshipToWearer": "son",
+    "wearerAgeRange": "70-79",
+    "wearerCity": "Jaipur",
+    "productInterest": "Svaraa Fold",
+    "planInterest": "Family plan",
+    "consent": { "whatsapp": true, "call": true, "email": true }
+  },
+  "utm": { "source": "instagram", "medium": "paid_social", "campaign": "winter-care-2026" },
+  "landingPage": "/early-access"
+}
