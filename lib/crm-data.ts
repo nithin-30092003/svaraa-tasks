@@ -1,17 +1,19 @@
-// Server-side data access for the CRM. Reads /data/seed.json (#13).
-import seed from "@/data/seed.json";
-import type { Activity, Lead, SeedData } from "@/data/types";
-
-const data = seed as unknown as SeedData;
+// Server-side data access for the CRM screens.
+// Reads the live in-memory store (lib/store.ts, #13): the seed data plus every
+// lead and activity the mock webhooks have added since the server started.
+// Pages that call these must render per request (await connection()).
+import type { Activity, Lead } from "@/data/types";
+import { getStore } from "./store";
 
 export function getLeads(): Lead[] {
-  return data.leads;
+  return getStore().leads;
 }
 
 export function getLead(id: string): Lead | undefined {
-  return data.leads.find((l) => l.id === id);
+  return getStore().leads.find((l) => l.id === id);
 }
 
 export function getActivities(leadId?: string): Activity[] {
-  return leadId ? data.activities.filter((a) => a.leadId === leadId) : data.activities;
+  const { activities } = getStore();
+  return leadId ? activities.filter((a) => a.leadId === leadId) : activities;
 }
