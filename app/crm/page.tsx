@@ -1,16 +1,33 @@
-// Task 2 mock CRM. Leads table + pipeline board land here in #8 (T2-A).
-import seed from "@/data/seed.json";
-import type { SeedData } from "@/data/types";
+// /crm: leads table + pipeline board (#8).
+import { Suspense } from "react";
+import LeadsView, { EMPTY_FILTERS, type LeadFilters } from "@/components/crm/LeadsView";
+import { getLeads } from "@/lib/crm-data";
 
-const data = seed as unknown as SeedData;
-
-export default function CrmPage() {
+export default function CrmPage({ searchParams }: PageProps<"/crm">) {
+  // Filters come from the URL (runtime data), so they render inside Suspense.
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-2xl font-semibold">Svaraa CRM</h1>
-      <p className="mt-2 text-neutral-600">
-        {data.leads.length} leads, {data.activities.length} activities loaded from /data/seed.json
-      </p>
-    </main>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-100" />}>
+      <FilteredLeads searchParams={searchParams} />
+    </Suspense>
   );
+}
+
+async function FilteredLeads({ searchParams }: Pick<PageProps<"/crm">, "searchParams">) {
+  const sp = await searchParams;
+  const one = (k: string) => {
+    const v = sp[k];
+    return typeof v === "string" ? v : "";
+  };
+  const initialFilters: LeadFilters = {
+    ...EMPTY_FILTERS,
+    q: one("q"),
+    source: one("source"),
+    stage: one("stage"),
+    buyer: one("buyer"),
+    owner: one("owner"),
+    from: one("from"),
+    to: one("to"),
+    view: one("view") === "board" ? "board" : "table",
+  };
+  return <LeadsView leads={getLeads()} initialFilters={initialFilters} />;
 }
