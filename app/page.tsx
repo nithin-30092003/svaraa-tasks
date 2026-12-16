@@ -1,4 +1,7 @@
-// Task 1 host page. #2 (T1-A) builds the footer, #5 (T1-B) fills the Ask AI slot.
+// Task 1 host page. #2 (T1-A) builds the footer, #5 (T1-B) fills the Ask AI slot:
+// pass the icon row as <SiteFooter askAi={<AskAiLinks />} />.
+import { SiteFooter } from "@/components/site/SiteFooter";
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -8,9 +11,7 @@ export default function Home() {
           An AI-powered, voice-first wearable for older adults and their families.
         </h1>
       </main>
-      <footer className="border-t px-6 py-10 text-sm text-neutral-500">
-        Footer goes here (#2)
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
