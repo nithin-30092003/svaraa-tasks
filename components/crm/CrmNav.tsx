@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
-// Add Data sources (#14) here when it lands.
 const LINKS = [
   { href: "/crm", label: "Leads", match: (p: string) => p === "/crm" || p.startsWith("/crm/leads") },
   { href: "/crm/dashboard", label: "Dashboard", match: (p: string) => p.startsWith("/crm/dashboard") },
+  { href: "/crm/sources", label: "Data sources", match: (p: string) => p.startsWith("/crm/sources") },
 ];
 
-export default function CrmNav() {
-  const pathname = usePathname();
+function NavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav className="flex gap-1 text-sm">
       {LINKS.map((l) => {
-        const active = l.match(pathname);
+        const active = pathname !== null && l.match(pathname);
         return (
           <Link
             key={l.href}
@@ -27,5 +27,19 @@ export default function CrmNav() {
         );
       })}
     </nav>
+  );
+}
+
+function ActiveNav() {
+  return <NavLinks pathname={usePathname()} />;
+}
+
+// The pathname is runtime data on dynamic routes, so it renders inside Suspense;
+// the fallback is the same links without the active highlight.
+export default function CrmNav() {
+  return (
+    <Suspense fallback={<NavLinks pathname={null} />}>
+      <ActiveNav />
+    </Suspense>
   );
 }

@@ -1,4 +1,5 @@
 // /crm: leads table + pipeline board (#8).
+import { connection } from "next/server";
 import { Suspense } from "react";
 import LeadsView, { EMPTY_FILTERS, type LeadFilters } from "@/components/crm/LeadsView";
 import { getLeads } from "@/lib/crm-data";
@@ -14,6 +15,7 @@ export default function CrmPage({ searchParams }: PageProps<"/crm">) {
 
 async function FilteredLeads({ searchParams }: Pick<PageProps<"/crm">, "searchParams">) {
   const sp = await searchParams;
+  await connection(); // live store: includes leads added by the mock webhooks
   const one = (k: string) => {
     const v = sp[k];
     return typeof v === "string" ? v : "";
